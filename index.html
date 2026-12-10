@@ -136,6 +136,19 @@ main{max-width:1160px;margin:30px auto;padding:0 20px 50px}.intro{margin-bottom:
 <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
 <script>
 // QR Studio Pro 3.4.1 — añade opciones de marco y centro manteniendo los tipos de QR existentes.
+
+// Adaptadores nativos requeridos por QR Code Styling (evita que makeQR se detenga).
+function nativeEyeStyle(style){
+ if(style==='dot'||style==='circle-frame') return 'dot';
+ if(style==='square'||style==='minimal') return 'square';
+ return 'extra-rounded';
+}
+function nativeCenterStyle(style){
+ if(style==='dot') return 'dot';
+ if(style==='rounded'||style==='soft') return 'extra-rounded';
+ return 'square';
+}
+
 const $=id=>document.getElementById(id);let type='url',qr=null,logoData=null,bodyStyle='square',eyeStyle='square',centerStyle='square';
 const fieldIds={url:'urlFields',text:'textFields',whatsapp:'whatsappFields',email:'emailFields',phone:'phoneFields',wifi:'wifiFields',contact:'contactFields'};
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));type=b.dataset.type;Object.entries(fieldIds).forEach(([k,id])=>$(id).classList.toggle('hidden',k!==type));$('status').textContent='';}));
