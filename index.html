@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QR Studio Pro 3.4 — Generador de códigos QR</title>
+<title>QR Studio Pro 3.4.1 — Generador de códigos QR</title>
 <style>
 :root{--bg:#f3f5fa;--card:#fff;--ink:#172033;--muted:#68738a;--line:#e3e8f1;--accent:#3157d5;--soft:#edf1ff;--shadow:0 16px 45px #1b2b5310}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
@@ -131,11 +131,11 @@ main{max-width:1160px;margin:30px auto;padding:0 20px 50px}.intro{margin-bottom:
 <div class="actions"><button class="btn primary" id="generate">Generar código QR</button><button class="btn secondary" id="reset">Restablecer</button></div><div class="status" id="status" aria-live="polite"></div>
 </section>
 <aside class="panel preview"><h3>Vista previa</h3><div class="qr-stage"><div class="qr-paper" id="qrPaper"><div class="empty">Tu código QR aparecerá aquí.</div></div></div><div class="meta"><span id="formatInfo">PNG · — px</span><span id="contentInfo">Sin contenido</span></div><div class="actions"><button class="btn primary" id="download" disabled>↓ Descargar PNG</button><button class="btn secondary" id="downloadSvg" disabled>Descargar SVG</button><button class="btn secondary hidden" id="downloadVcf" type="button">Descargar contacto .VCF</button></div><div class="status">Escanea el QR con tu teléfono antes de imprimirlo. Los logotipos grandes pueden dificultar la lectura.</div></aside></div>
-<div class="footer">QR Studio Pro 3.4 · Tus datos se procesan en el navegador. La librería se carga desde Internet.</div>
+<div class="footer">QR Studio Pro 3.4.1 · Tus datos se procesan en el navegador. La librería se carga desde Internet.</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
 <script>
-// QR Studio Pro 3.4 — añade opciones de marco y centro manteniendo los tipos de QR existentes.
+// QR Studio Pro 3.4.1 — añade opciones de marco y centro manteniendo los tipos de QR existentes.
 const $=id=>document.getElementById(id);let type='url',qr=null,logoData=null,bodyStyle='square',eyeStyle='square',centerStyle='square';
 const fieldIds={url:'urlFields',text:'textFields',whatsapp:'whatsappFields',email:'emailFields',phone:'phoneFields',wifi:'wifiFields',contact:'contactFields'};
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));type=b.dataset.type;Object.entries(fieldIds).forEach(([k,id])=>$(id).classList.toggle('hidden',k!==type));$('status').textContent='';}));
@@ -196,22 +196,69 @@ function getPayload(){
 }
 $('logo').addEventListener('change',e=>{const f=e.target.files[0];if(!f){logoData=null;return}const r=new FileReader();r.onload=()=>{logoData=r.result;$('status').textContent='Imagen cargada. Genera nuevamente el QR para aplicarla.'};r.readAsDataURL(f)});
 
-// La librería QR Code Styling ofrece de forma nativa cuadrados, círculos y esquinas redondeadas.
-// Los estilos nuevos se traducen al tipo nativo más cercano para conservar la compatibilidad y lectura.
-function nativeEyeStyle(style){
- if(style==='dot'||style==='circle-frame')return 'dot';
- if(style==='square'||style==='inner-round')return 'square';
- return 'extra-rounded';
+
+// QR Studio Pro 3.4.1 — capas SVG personalizadas para ojos y centros.
+function qrVersionForLength(data){
+ // Estimación conservadora de versión por capacidad byte. Se usa para ubicar los tres ojos.
+ const caps={
+ L:[17,32,53,78,106,134,154,192,230,271,321,367,425,458,520,586,644,718,792,858,929,1003,1091,1171,1273,1367,1465,1528,1628,1732,1840,1952,2068,2188,2303,2431,2563,2699,2809,2953],
+ M:[14,26,42,62,84,106,122,152,180,213,251,287,331,362,412,450,504,560,624,666,711,779,857,911,997,1059,1125,1190,1264,1370,1452,1538,1628,1722,1809,1911,1989,2099,2213,2331],
+ Q:[11,20,32,46,60,74,86,108,130,151,177,203,241,258,292,322,364,394,442,482,509,565,611,661,715,751,805,868,908,982,1030,1112,1168,1228,1283,1351,1423,1499,1579,1663],
+ H:[7,14,24,34,44,58,64,84,98,119,137,155,177,194,220,250,280,310,338,382,403,439,461,511,535,593,625,658,698,742,790,842,898,958,983,1051,1093,1139,1219,1273]
+ };
+ const level=$('level').value||'M', bytes=new TextEncoder().encode(data).length, arr=caps[level]||caps.M;
+ for(let v=1;v<=40;v++) if(bytes<=arr[v-1]) return v;
+ return 40;
 }
-function nativeCenterStyle(style){
- return style==='dot' ? 'dot' : 'square';
+function shapePath(style,cx,cy,r){
+ const pts=(n,outer,inner,rot=-Math.PI/2)=>Array.from({length:n*2},(_,i)=>{const a=rot+i*Math.PI/n,rr=i%2?inner:outer;return [cx+Math.cos(a)*rr,cy+Math.sin(a)*rr]}).map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ')+' Z';
+ if(style==='gear')return pts(16,r,r*.68);
+ if(style==='star')return pts(5,r,r*.45);
+ if(style==='diamond')return `M ${cx} ${cy-r} L ${cx+r} ${cy} L ${cx} ${cy+r} L ${cx-r} ${cy} Z`;
+ if(style==='cross'){const a=r*.42,b=r;return `M ${cx-a} ${cy-b} H ${cx+a} V ${cy-a} H ${cx+b} V ${cy+a} H ${cx+a} V ${cy+b} H ${cx-a} V ${cy+a} H ${cx-b} V ${cy-a} H ${cx-a} Z`;}
+ return '';
+}
+function customOverlaySvg(data,size,margin){
+ const version=qrVersionForLength(data),n=17+4*version,unit=(size-2*margin)/n;
+ const spots=[[margin+3.5*unit,margin+3.5*unit],[size-margin-3.5*unit,margin+3.5*unit],[margin+3.5*unit,size-margin-3.5*unit]];
+ const eye=eyeStyle,center=centerStyle, bg=$('light').value, ec=$('borderColor').value,cc=$('centerColor').value;
+ const eyeCustom=['soft','bold','minimal','d-shape','inner-round','circle-frame'].includes(eye);
+ const centerCustom=['rounded','soft','gear','star','diamond','cross'].includes(center);
+ if(!eyeCustom&&!centerCustom)return '';
+ let out=`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">`;
+ for(const [cx,cy] of spots){
+  if(eyeCustom){
+   const r=3.5*unit, inner=2.5*unit;
+   out+=`<circle cx="${cx}" cy="${cy}" r="${r+0.3}" fill="${bg}"/>`;
+   if(eye==='circle-frame')out+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${ec}"/><circle cx="${cx}" cy="${cy}" r="${inner}" fill="${bg}"/>`;
+   else if(eye==='d-shape')out+=`<path d="M ${cx} ${cy-r} A ${r} ${r} 0 0 1 ${cx} ${cy+r} L ${cx} ${cy-r} Z" fill="${ec}"/><rect x="${cx-inner}" y="${cy-inner}" width="${2*inner}" height="${2*inner}" fill="${bg}"/>`;
+   else if(eye==='minimal')out+=`<path d="M ${cx-r} ${cy-r} H ${cx+r} V ${cy-r+unit} H ${cx-r+unit} V ${cy+r} H ${cx-r} Z" fill="${ec}"/><rect x="${cx-inner}" y="${cy-inner}" width="${2*inner}" height="${2*inner}" fill="${bg}"/>`;
+   else if(eye==='bold')out+=`<rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" rx="${unit*.25}" fill="${ec}"/><rect x="${cx-inner}" y="${cy-inner}" width="${2*inner}" height="${2*inner}" rx="${unit*.2}" fill="${bg}"/>`;
+   else out+=`<rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" rx="${eye==='inner-round'?unit*.35:unit*1.15}" fill="${ec}"/><rect x="${cx-inner}" y="${cy-inner}" width="${2*inner}" height="${2*inner}" rx="${unit*.3}" fill="${bg}"/>`;
+  }
+  if(centerCustom){
+   const r=1.45*unit;
+   out+=`<rect x="${cx-1.6*unit}" y="${cy-1.6*unit}" width="${3.2*unit}" height="${3.2*unit}" fill="${bg}"/>`;
+   if(center==='rounded')out+=`<rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" rx="${unit*.55}" fill="${cc}"/>`;
+   else if(center==='soft')out+=`<rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" rx="${unit*.9}" fill="${cc}"/>`;
+   else out+=`<path d="${shapePath(center,cx,cy,r)}" fill="${cc}"/>`;
+  }
+ }
+ return out+'</svg>';
+}
+function overlayElement(data,size,margin){
+ const markup=customOverlaySvg(data,size,margin);if(!markup)return null;
+ const wrap=document.createElement('div');wrap.className='qr-custom-overlay';wrap.innerHTML=markup;
+ Object.assign(wrap.style,{position:'absolute',inset:'0',width:size+'px',height:size+'px',pointerEvents:'none'});
+ return wrap;
 }
 function makeQR(){
  try{
  if(typeof QRCodeStyling==='undefined')throw Error('No se pudo cargar QR Code Styling desde jsDelivr. Comprueba tu conexión, que el CDN no esté bloqueado y recarga la página.');
  const data=getPayload(),size=+$('size').value,dark=$('dark').value,light=$('light').value,caption=$('caption').value.trim(),borderColor=$('borderColor').value,centerColor=$('centerColor').value;
  qr=new QRCodeStyling({width:size,height:size,type:'canvas',data,margin:$('margin').checked?12:0,qrOptions:{errorCorrectionLevel:logoData?'H':$('level').value},backgroundOptions:{color:light},dotsOptions:{color:dark,type:(['square','dots','rounded','extra-rounded','classy','classy-rounded'].includes(bodyStyle)?bodyStyle:'dots')},cornersSquareOptions:{color:borderColor,type:nativeEyeStyle(eyeStyle)},cornersDotOptions:{color:centerColor,type:nativeCenterStyle(centerStyle)},image:logoData||undefined,imageOptions:{hideBackgroundDots:true,imageSize:.23,margin:5,saveAsBlob:true,crossOrigin:'anonymous'}});
- const paper=$('qrPaper');paper.innerHTML='';const qrMount=document.createElement('div');paper.appendChild(qrMount);qr.append(qrMount);
+ const paper=$('qrPaper');paper.innerHTML='';const qrMount=document.createElement('div');qrMount.style.position='relative';qrMount.style.width=size+'px';qrMount.style.height=size+'px';paper.appendChild(qrMount);qr.append(qrMount);
+ setTimeout(()=>{const ov=overlayElement(data,size,$('margin').checked?12:0);if(ov)qrMount.appendChild(ov);},80);
  if(caption){const t=document.createElement('div');t.className='qr-caption';t.style.color=$('captionColor').value;t.textContent=caption;paper.appendChild(t)}
  $('download').disabled=false;$('downloadSvg').disabled=false;$('downloadVcf').classList.toggle('hidden',type!=='contact');$('formatInfo').textContent='PNG / SVG · '+size+' px';$('contentInfo').textContent=(type==='contact'?'Tarjeta de contacto':data.length+' caracteres');$('status').textContent='QR generado correctamente.';
  }catch(e){$('status').textContent=e.message}
