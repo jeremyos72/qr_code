@@ -24,7 +24,7 @@ main{max-width:1160px;margin:30px auto;padding:0 20px 50px}.intro{margin-bottom:
 <div class="layout"><section class="panel">
 <h3>1. Contenido del código</h3>
 <div class="tabs">
-<button class="tab active" data-type="url">🔗 URL</button><button class="tab" data-type="text">Texto</button><button class="tab" data-type="whatsapp">WhatsApp</button><button class="tab" data-type="email">✉ Email</button><button class="tab" data-type="phone">☎ Teléfono</button><button class="tab" data-type="wifi">Wi-Fi</button>
+<button type="button" class="tab active" data-type="url">🔗 URL</button><button type="button" class="tab" data-type="text">Texto</button><button type="button" class="tab" data-type="whatsapp">WhatsApp</button><button type="button" class="tab" data-type="email">✉ Email</button><button type="button" class="tab" data-type="phone">☎ Teléfono</button><button type="button" class="tab" data-type="wifi">Wi-Fi</button>
 </div>
 <div id="urlFields" class="field"><label for="url">Dirección web</label><input id="url" value="https://example.com" placeholder="https://ejemplo.com"></div>
 <div id="textFields" class="field hidden"><label for="text">Texto para compartir</label><textarea id="text" placeholder="Escribe tu texto..."></textarea></div>
@@ -38,23 +38,23 @@ main{max-width:1160px;margin:30px auto;padding:0 20px 50px}.intro{margin-bottom:
 
 <div class="section"><h3>2. Forma del QR</h3><div class="label">Estilo de puntos (Body Shape)</div>
 <div class="style-grid" id="bodyStyles">
-<button class="style-option active" data-style="square"><div class="sample">▦</div>Cuadrado</button><button class="style-option" data-style="dots"><div class="sample">⠿</div>Puntos</button><button class="style-option" data-style="rounded"><div class="sample">▧</div>Redondeado</button><button class="style-option" data-style="extra-rounded"><div class="sample">❖</div>Suave</button><button class="style-option" data-style="classy"><div class="sample">✣</div>Clásico</button><button class="style-option" data-style="classy-rounded"><div class="sample">✤</div>Clásico suave</button><button class="style-option" data-style="star"><div class="sample">✦</div>Estrellas</button></div>
+<button type="button" class="style-option active" data-style="square"><div class="sample">▦</div>Cuadrado</button><button type="button" class="style-option" data-style="dots"><div class="sample">⠿</div>Puntos</button><button type="button" class="style-option" data-style="rounded"><div class="sample">▧</div>Redondeado</button><button type="button" class="style-option" data-style="extra-rounded"><div class="sample">❖</div>Suave</button><button type="button" class="style-option" data-style="classy"><div class="sample">✣</div>Clásico</button><button type="button" class="style-option" data-style="classy-rounded"><div class="sample">✤</div>Clásico suave</button><button type="button" class="style-option" data-style="star"><div class="sample">✦</div>Estrellas</button></div>
 <div class="label" style="margin-top:15px">Estilo del borde (marco exterior)</div>
 <div class="style-grid" id="eyeStyles">
-<button class="style-option active" data-style="square"><div class="sample">▣</div>Cuadrado</button>
-<button class="style-option" data-style="extra-rounded"><div class="sample">▢</div>Redondeado</button>
-<button class="style-option" data-style="dot"><div class="sample">◎</div>Circular</button>
-<button class="style-option" data-style="soft"><div class="sample">◩</div>Suave</button>
-<button class="style-option" data-style="bold"><div class="sample">▣</div>Grueso</button>
-<button class="style-option" data-style="minimal"><div class="sample">□</div>Minimalista</button>
+<button type="button" class="style-option active" data-style="square"><div class="sample">▣</div>Cuadrado</button>
+<button type="button" class="style-option" data-style="extra-rounded"><div class="sample">▢</div>Redondeado</button>
+<button type="button" class="style-option" data-style="dot"><div class="sample">◎</div>Circular</button>
+<button type="button" class="style-option" data-style="soft"><div class="sample">◩</div>Suave</button>
+<button type="button" class="style-option" data-style="bold"><div class="sample">▣</div>Grueso</button>
+<button type="button" class="style-option" data-style="minimal"><div class="sample">□</div>Minimalista</button>
 </div>
 <div class="field" style="margin-top:12px"><label>Color del borde</label><div class="colorrow"><input id="borderColor" type="color" value="#172033"><span id="borderColorLabel">#172033</span></div></div>
 <div class="label" style="margin-top:15px">Estilo del centro (punto interior)</div>
 <div class="style-grid" id="centerStyles">
-<button class="style-option active" data-style="square"><div class="sample">■</div>Cuadrado</button>
-<button class="style-option" data-style="rounded"><div class="sample">▰</div>Redondeado</button>
-<button class="style-option" data-style="dot"><div class="sample">●</div>Circular</button>
-<button class="style-option" data-style="soft"><div class="sample">◕</div>Suave</button>
+<button type="button" class="style-option active" data-style="square"><div class="sample">■</div>Cuadrado</button>
+<button type="button" class="style-option" data-style="rounded"><div class="sample">▰</div>Redondeado</button>
+<button type="button" class="style-option" data-style="dot"><div class="sample">●</div>Circular</button>
+<button type="button" class="style-option" data-style="soft"><div class="sample">◕</div>Suave</button>
 </div>
 <div class="field" style="margin-top:12px"><label>Color del centro</label><div class="colorrow"><input id="centerColor" type="color" value="#172033"><span id="centerColorLabel">#172033</span></div></div>
 </div>
@@ -80,9 +80,10 @@ main{max-width:1160px;margin:30px auto;padding:0 20px 50px}.intro{margin-bottom:
 const $=id=>document.getElementById(id);let type='url',qr=null,logoData=null,bodyStyle='square',eyeStyle='square',centerStyle='square';
 const fieldIds={url:'urlFields',text:'textFields',whatsapp:'whatsappFields',email:'emailFields',phone:'phoneFields',wifi:'wifiFields'};
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));type=b.dataset.type;Object.entries(fieldIds).forEach(([k,id])=>$(id).classList.toggle('hidden',k!==type));$('status').textContent='';}));
-function chooseStyle(group,value){const parent=$(group);parent.querySelectorAll('.style-option').forEach(b=>b.classList.toggle('active',b.dataset.style===value));if(group==='bodyStyles')bodyStyle=value;else eyeStyle=value;}
+function chooseStyle(group,value){const parent=$(group);parent.querySelectorAll('.style-option').forEach(b=>b.classList.toggle('active',b.dataset.style===value));if(group==='bodyStyles')bodyStyle=value;else if(group==='eyeStyles')eyeStyle=value;else if(group==='centerStyles')centerStyle=value;}
 $('bodyStyles').querySelectorAll('button').forEach(b=>b.onclick=()=>chooseStyle('bodyStyles',b.dataset.style));
-$('eyeStyles').querySelectorAll('button').forEach(b=>b.onclick=()=>chooseStyle('eyeStyles',b.dataset.style));\n$('centerStyles').querySelectorAll('button').forEach(b=>b.onclick=()=>{chooseStyle('centerStyles',b.dataset.style);centerStyle=b.dataset.style});
+$('eyeStyles').querySelectorAll('button').forEach(b=>b.onclick=()=>chooseStyle('eyeStyles',b.dataset.style));
+$('centerStyles').querySelectorAll('button').forEach(b=>b.onclick=()=>{chooseStyle('centerStyles',b.dataset.style);centerStyle=b.dataset.style});
 function escWifi(v){return v.replace(/[\\;,"]/g,'\\$&')}
 function getPayload(){
  if(type==='url'){let v=$('url').value.trim();if(!v)throw Error('Escribe una dirección web.');return /^https?:\/\//i.test(v)?v:'https://'+v}
@@ -97,7 +98,7 @@ function makeQR(){
  try{
  if(typeof QRCodeStyling==='undefined')throw Error('No se pudo cargar QR Code Styling desde jsDelivr. Comprueba tu conexión, que el CDN no esté bloqueado y recarga la página.');
  const data=getPayload(),size=+$('size').value,dark=$('dark').value,light=$('light').value,caption=$('caption').value.trim(),borderColor=$('borderColor').value,centerColor=$('centerColor').value;
- qr=new QRCodeStyling({width:size,height:size,type:'canvas',data,margin:$('margin').checked?12:0,qrOptions:{errorCorrectionLevel:logoData?'H':$('level').value},backgroundOptions:{color:light},dotsOptions:{color:dark,type:bodyStyle},cornersSquareOptions:{color:borderColor,type:(eyeStyle==='dot'?'dot':(eyeStyle==='square'?'square':'extra-rounded'))},cornersDotOptions:{color:centerColor,type:(centerStyle==='dot'?'dot':'square')},image:logoData||undefined,imageOptions:{hideBackgroundDots:true,imageSize:.23,margin:5,saveAsBlob:true,crossOrigin:'anonymous'}});
+ qr=new QRCodeStyling({width:size,height:size,type:'canvas',data,margin:$('margin').checked?12:0,qrOptions:{errorCorrectionLevel:logoData?'H':$('level').value},backgroundOptions:{color:light},dotsOptions:{color:dark,type:(['square','dots','rounded','extra-rounded','classy','classy-rounded'].includes(bodyStyle)?bodyStyle:'dots')},cornersSquareOptions:{color:borderColor,type:(eyeStyle==='dot'?'dot':(eyeStyle==='square'?'square':'extra-rounded'))},cornersDotOptions:{color:centerColor,type:(centerStyle==='dot'?'dot':'square')},image:logoData||undefined,imageOptions:{hideBackgroundDots:true,imageSize:.23,margin:5,saveAsBlob:true,crossOrigin:'anonymous'}});
  const paper=$('qrPaper');paper.innerHTML='';const qrMount=document.createElement('div');paper.appendChild(qrMount);qr.append(qrMount);
  if(caption){const t=document.createElement('div');t.className='qr-caption';t.style.color=$('captionColor').value;t.textContent=caption;paper.appendChild(t)}
  $('download').disabled=false;$('downloadSvg').disabled=false;$('formatInfo').textContent='PNG / SVG · '+size+' px';$('contentInfo').textContent=data.length+' caracteres';$('status').textContent='QR generado correctamente.';
@@ -106,7 +107,8 @@ function makeQR(){
 $('generate').onclick=makeQR;
 $('download').onclick=()=>{if(qr)qr.download({name:'codigo-qr',extension:'png'})};
 $('downloadSvg').onclick=()=>{if(qr)qr.download({name:'codigo-qr',extension:'svg'})};
-$('dark').oninput=e=>$('darkLabel').textContent=e.target.value.toUpperCase();$('light').oninput=e=>$('lightLabel').textContent=e.target.value.toUpperCase();$('captionColor').oninput=e=>$('captionColorLabel').textContent=e.target.value.toUpperCase();\n$('borderColor').oninput=e=>$('borderColorLabel').textContent=e.target.value.toUpperCase();$('centerColor').oninput=e=>$('centerColorLabel').textContent=e.target.value.toUpperCase();
+$('dark').oninput=e=>$('darkLabel').textContent=e.target.value.toUpperCase();$('light').oninput=e=>$('lightLabel').textContent=e.target.value.toUpperCase();$('captionColor').oninput=e=>$('captionColorLabel').textContent=e.target.value.toUpperCase();
+$('borderColor').oninput=e=>$('borderColorLabel').textContent=e.target.value.toUpperCase();$('centerColor').oninput=e=>$('centerColorLabel').textContent=e.target.value.toUpperCase();
 $('reset').onclick=()=>{location.reload()};
 makeQR();
 </script>
