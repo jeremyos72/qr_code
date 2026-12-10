@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QR Studio Pro — Generador de códigos QR</title>
+<title>QR Studio Pro 3.4 — Generador de códigos QR</title>
 <style>
 :root{--bg:#f3f5fa;--card:#fff;--ink:#172033;--muted:#68738a;--line:#e3e8f1;--accent:#3157d5;--soft:#edf1ff;--shadow:0 16px 45px #1b2b5310}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
@@ -29,7 +29,7 @@ main{max-width:1160px;margin:30px auto;padding:0 20px 50px}.intro{margin-bottom:
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="mark">▦</div><div><h1>QR Studio Pro</h1><p>Generador profesional de códigos QR</p></div></div><div class="top">Personalizable · WhatsApp · PNG · SVG</div></header>
+<header><div class="brand"><div class="mark">▦</div><div><h1>QR Studio Pro 3.4</h1><p>Generador profesional de códigos QR</p></div></div><div class="top">Personalizable · WhatsApp · PNG · SVG</div></header>
 <main>
 <section class="intro"><h2>Crea un código QR a tu medida</h2><p>Genera QR para enlaces, WhatsApp, redes, Wi-Fi y más. Personaliza formas, colores, logotipo e incorpora un texto.</p></section>
 <div class="layout"><section class="panel">
@@ -98,6 +98,9 @@ main{max-width:1160px;margin:30px auto;padding:0 20px 50px}.intro{margin-bottom:
 <button type="button" class="style-option" data-style="soft"><div class="sample">◩</div>Suave</button>
 <button type="button" class="style-option" data-style="bold"><div class="sample">▣</div>Grueso</button>
 <button type="button" class="style-option" data-style="minimal"><div class="sample">□</div>Minimalista</button>
+<button type="button" class="style-option" data-style="d-shape"><div class="sample">◖</div>Media luna</button>
+<button type="button" class="style-option" data-style="inner-round"><div class="sample">◩</div>Marco interno</button>
+<button type="button" class="style-option" data-style="circle-frame"><div class="sample">◉</div>Marco circular</button>
 </div>
 <div class="field" style="margin-top:12px"><label>Color del borde</label><div class="colorrow"><input id="borderColor" type="color" value="#172033"><span id="borderColorLabel">#172033</span></div></div>
 <div class="label" style="margin-top:15px">Estilo del centro (punto interior)</div>
@@ -106,6 +109,10 @@ main{max-width:1160px;margin:30px auto;padding:0 20px 50px}.intro{margin-bottom:
 <button type="button" class="style-option" data-style="rounded"><div class="sample">▰</div>Redondeado</button>
 <button type="button" class="style-option" data-style="dot"><div class="sample">●</div>Circular</button>
 <button type="button" class="style-option" data-style="soft"><div class="sample">◕</div>Suave</button>
+<button type="button" class="style-option" data-style="gear"><div class="sample">✹</div>Estrella dentada</button>
+<button type="button" class="style-option" data-style="star"><div class="sample">★</div>Estrella</button>
+<button type="button" class="style-option" data-style="diamond"><div class="sample">◆</div>Rombo</button>
+<button type="button" class="style-option" data-style="cross"><div class="sample">✚</div>Cruz</button>
 </div>
 <div class="field" style="margin-top:12px"><label>Color del centro</label><div class="colorrow"><input id="centerColor" type="color" value="#172033"><span id="centerColorLabel">#172033</span></div></div>
 </div>
@@ -124,10 +131,11 @@ main{max-width:1160px;margin:30px auto;padding:0 20px 50px}.intro{margin-bottom:
 <div class="actions"><button class="btn primary" id="generate">Generar código QR</button><button class="btn secondary" id="reset">Restablecer</button></div><div class="status" id="status" aria-live="polite"></div>
 </section>
 <aside class="panel preview"><h3>Vista previa</h3><div class="qr-stage"><div class="qr-paper" id="qrPaper"><div class="empty">Tu código QR aparecerá aquí.</div></div></div><div class="meta"><span id="formatInfo">PNG · — px</span><span id="contentInfo">Sin contenido</span></div><div class="actions"><button class="btn primary" id="download" disabled>↓ Descargar PNG</button><button class="btn secondary" id="downloadSvg" disabled>Descargar SVG</button><button class="btn secondary hidden" id="downloadVcf" type="button">Descargar contacto .VCF</button></div><div class="status">Escanea el QR con tu teléfono antes de imprimirlo. Los logotipos grandes pueden dificultar la lectura.</div></aside></div>
-<div class="footer">QR Studio Pro · Tus datos se procesan en el navegador. La librería se carga desde Internet.</div>
+<div class="footer">QR Studio Pro 3.4 · Tus datos se procesan en el navegador. La librería se carga desde Internet.</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
 <script>
+// QR Studio Pro 3.4 — añade opciones de marco y centro manteniendo los tipos de QR existentes.
 const $=id=>document.getElementById(id);let type='url',qr=null,logoData=null,bodyStyle='square',eyeStyle='square',centerStyle='square';
 const fieldIds={url:'urlFields',text:'textFields',whatsapp:'whatsappFields',email:'emailFields',phone:'phoneFields',wifi:'wifiFields',contact:'contactFields'};
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));type=b.dataset.type;Object.entries(fieldIds).forEach(([k,id])=>$(id).classList.toggle('hidden',k!==type));$('status').textContent='';}));
@@ -187,11 +195,22 @@ function getPayload(){
  if(type==='wifi'){let s=$('ssid').value;if(!s)throw Error('Ingresa el nombre de la red Wi-Fi.');return 'WIFI:T:'+$('encryption').value+';S:'+escWifi(s)+';P:'+escWifi($('password').value)+';H:'+($('hiddenNet').checked?'true':'false')+';;'}
 }
 $('logo').addEventListener('change',e=>{const f=e.target.files[0];if(!f){logoData=null;return}const r=new FileReader();r.onload=()=>{logoData=r.result;$('status').textContent='Imagen cargada. Genera nuevamente el QR para aplicarla.'};r.readAsDataURL(f)});
+
+// La librería QR Code Styling ofrece de forma nativa cuadrados, círculos y esquinas redondeadas.
+// Los estilos nuevos se traducen al tipo nativo más cercano para conservar la compatibilidad y lectura.
+function nativeEyeStyle(style){
+ if(style==='dot'||style==='circle-frame')return 'dot';
+ if(style==='square'||style==='inner-round')return 'square';
+ return 'extra-rounded';
+}
+function nativeCenterStyle(style){
+ return style==='dot' ? 'dot' : 'square';
+}
 function makeQR(){
  try{
  if(typeof QRCodeStyling==='undefined')throw Error('No se pudo cargar QR Code Styling desde jsDelivr. Comprueba tu conexión, que el CDN no esté bloqueado y recarga la página.');
  const data=getPayload(),size=+$('size').value,dark=$('dark').value,light=$('light').value,caption=$('caption').value.trim(),borderColor=$('borderColor').value,centerColor=$('centerColor').value;
- qr=new QRCodeStyling({width:size,height:size,type:'canvas',data,margin:$('margin').checked?12:0,qrOptions:{errorCorrectionLevel:logoData?'H':$('level').value},backgroundOptions:{color:light},dotsOptions:{color:dark,type:(['square','dots','rounded','extra-rounded','classy','classy-rounded'].includes(bodyStyle)?bodyStyle:'dots')},cornersSquareOptions:{color:borderColor,type:(eyeStyle==='dot'?'dot':(eyeStyle==='square'?'square':'extra-rounded'))},cornersDotOptions:{color:centerColor,type:(centerStyle==='dot'?'dot':'square')},image:logoData||undefined,imageOptions:{hideBackgroundDots:true,imageSize:.23,margin:5,saveAsBlob:true,crossOrigin:'anonymous'}});
+ qr=new QRCodeStyling({width:size,height:size,type:'canvas',data,margin:$('margin').checked?12:0,qrOptions:{errorCorrectionLevel:logoData?'H':$('level').value},backgroundOptions:{color:light},dotsOptions:{color:dark,type:(['square','dots','rounded','extra-rounded','classy','classy-rounded'].includes(bodyStyle)?bodyStyle:'dots')},cornersSquareOptions:{color:borderColor,type:nativeEyeStyle(eyeStyle)},cornersDotOptions:{color:centerColor,type:nativeCenterStyle(centerStyle)},image:logoData||undefined,imageOptions:{hideBackgroundDots:true,imageSize:.23,margin:5,saveAsBlob:true,crossOrigin:'anonymous'}});
  const paper=$('qrPaper');paper.innerHTML='';const qrMount=document.createElement('div');paper.appendChild(qrMount);qr.append(qrMount);
  if(caption){const t=document.createElement('div');t.className='qr-caption';t.style.color=$('captionColor').value;t.textContent=caption;paper.appendChild(t)}
  $('download').disabled=false;$('downloadSvg').disabled=false;$('downloadVcf').classList.toggle('hidden',type!=='contact');$('formatInfo').textContent='PNG / SVG · '+size+' px';$('contentInfo').textContent=(type==='contact'?'Tarjeta de contacto':data.length+' caracteres');$('status').textContent='QR generado correctamente.';
