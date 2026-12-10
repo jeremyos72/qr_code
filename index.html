@@ -14,6 +14,17 @@ main{max-width:1160px;margin:30px auto;padding:0 20px 50px}.intro{margin-bottom:
 .colorrow{display:flex;align-items:center;gap:8px}.colorrow input{width:42px;height:38px;border:1px solid var(--line);border-radius:9px;padding:3px;background:white}.colorrow span{font-size:12px;color:var(--muted)}.check{display:flex;align-items:center;gap:8px;font-size:12px;color:#4c5870;margin:8px 0}.check input{accent-color:var(--accent)}
 .btn{border:0;border-radius:10px;padding:11px 16px;font:700 13px inherit;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:#eef1f7;color:#35415b}.btn:disabled{opacity:.4;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
 .preview{position:sticky;top:18px;text-align:center}.preview h3{text-align:left}.qr-stage{min-height:300px;background:linear-gradient(135deg,#fafbff,#f2f5fb);border:1px dashed #d6ddeb;border-radius:15px;display:grid;place-items:center;padding:20px;overflow:hidden}.qr-paper{background:#fff;padding:15px;border-radius:12px;box-shadow:0 8px 25px #17203312;display:inline-flex;flex-direction:column;align-items:center;gap:8px;max-width:100%}.qr-paper canvas,.qr-paper img{max-width:100%;height:auto}.qr-caption{font-weight:700;font-size:15px;line-height:1.25;max-width:100%;overflow-wrap:anywhere}.empty{color:#8792a8;font-size:13px;max-width:210px}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:12px 2px}.status{font-size:12px;color:#65718a;min-height:18px;margin-top:9px;text-align:left}.style-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.style-option{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 5px;cursor:pointer;text-align:center;color:#48546a;font-size:11px}.style-option .sample{height:35px;display:grid;place-items:center;font-size:25px;color:#111}.style-option.active{border:2px solid #20a5dc;background:#f2fbff;padding:8px 4px}.footer{text-align:center;color:#8993a7;font-size:11px;margin-top:20px}
+
+.template-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.template-card{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;text-align:left;cursor:pointer;transition:.15s;min-width:0}
+.template-card:hover{border-color:#9aadef;transform:translateY(-1px);box-shadow:0 5px 16px #203b8012}
+.template-card.active{border:2px solid var(--accent);padding:9px;background:#f7f9ff}
+.template-swatch{height:48px;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:5px;overflow:hidden}
+.template-swatch i{display:block;width:14px;height:14px;border-radius:4px;border:2px solid #ffffff99}
+.template-card strong{display:block;font-size:12px;color:#26324a}
+.template-card small{display:block;font-size:10px;color:#7a8599;margin-top:2px}
+.template-note{font-size:11px;color:var(--muted);margin:0 0 12px}
+@media(max-width:480px){.template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){.layout{grid-template-columns:1fr}.preview{position:static}.top{display:none}}@media(max-width:480px){header{padding:16px}.panel{padding:17px}main{padding:0 13px 35px}.two{grid-template-columns:1fr}.style-grid{grid-template-columns:repeat(3,1fr)}.intro h2{font-size:23px}}
 </style>
 </head>
@@ -36,7 +47,31 @@ main{max-width:1160px;margin:30px auto;padding:0 20px 50px}.intro{margin-bottom:
 <div id="phoneFields" class="field hidden"><label for="phone">Número de teléfono</label><input id="phone" type="tel" placeholder="+51987654321"></div>
 <div id="wifiFields" class="hidden"><div class="field"><label for="ssid">Nombre de red (SSID)</label><input id="ssid" placeholder="Mi Wi-Fi"></div><div class="two"><div class="field"><label for="password">Contraseña</label><input id="password" placeholder="Contraseña"></div><div class="field"><label for="encryption">Seguridad</label><select id="encryption"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">Sin contraseña</option></select></div></div><label class="check"><input type="checkbox" id="hiddenNet"> Red oculta</label></div>
 
-<div class="section"><h3>2. Forma del QR</h3><div class="label">Estilo de puntos (Body Shape)</div>
+<div class="section" id="templatesSection"><h3>2. Plantillas profesionales</h3>
+<p class="template-note">Selecciona una combinación de colores y formas. Después puedes modificar cada ajuste manualmente.</p>
+<div class="template-grid" id="templateGrid">
+<button type="button" class="template-card" data-template="corporate">
+<div class="template-swatch" style="background:#eef2f8"><i style="background:#17345c"></i><i style="background:#3d70a8"></i><i style="background:#ffffff"></i></div>
+<strong>Corporativo azul</strong><small>Formal · Empresas</small></button>
+<button type="button" class="template-card" data-template="dark">
+<div class="template-swatch" style="background:#171923"><i style="background:#ffffff"></i><i style="background:#aeb6c5"></i><i style="background:#343a49"></i></div>
+<strong>Elegante oscuro</strong><small>Sobrio · Premium</small></button>
+<button type="button" class="template-card" data-template="green">
+<div class="template-swatch" style="background:#f0f7e9"><i style="background:#356b35"></i><i style="background:#8acb45"></i><i style="background:#ffffff"></i></div>
+<strong>Natural verde</strong><small>Fresco · Sostenible</small></button>
+<button type="button" class="template-card" data-template="sport">
+<div class="template-swatch" style="background:#eaf1ff"><i style="background:#214b9b"></i><i style="background:#f0c928"></i><i style="background:#ffffff"></i></div>
+<strong>Deportivo</strong><small>Dinámico · Eventos</small></button>
+<button type="button" class="template-card" data-template="violet">
+<div class="template-swatch" style="background:#f4efff"><i style="background:#5635a5"></i><i style="background:#a68be8"></i><i style="background:#ffffff"></i></div>
+<strong>Creativo violeta</strong><small>Moderno · Creatividad</small></button>
+<button type="button" class="template-card" data-template="minimal">
+<div class="template-swatch" style="background:#ffffff;border:1px solid #e4e8ef"><i style="background:#111827"></i><i style="background:#596273"></i><i style="background:#ffffff;border-color:#cbd2df"></i></div>
+<strong>Minimalista</strong><small>Limpio · Universal</small></button>
+</div>
+<div class="hint" id="templateStatus" aria-live="polite">Las plantillas cambian colores y formas; no modifican el contenido del QR.</div>
+</div>
+<div class="section"><h3>3. Forma del QR</h3><div class="label">Estilo de puntos (Body Shape)</div>
 <div class="style-grid" id="bodyStyles">
 <button type="button" class="style-option active" data-style="square"><div class="sample">▦</div>Cuadrado</button><button type="button" class="style-option" data-style="dots"><div class="sample">⠿</div>Puntos</button><button type="button" class="style-option" data-style="rounded"><div class="sample">▧</div>Redondeado</button><button type="button" class="style-option" data-style="extra-rounded"><div class="sample">❖</div>Suave</button><button type="button" class="style-option" data-style="classy"><div class="sample">✣</div>Clásico</button><button type="button" class="style-option" data-style="classy-rounded"><div class="sample">✤</div>Clásico suave</button><button type="button" class="style-option" data-style="star"><div class="sample">✦</div>Estrellas</button></div>
 <div class="label" style="margin-top:15px">Estilo del borde (marco exterior)</div>
@@ -58,13 +93,13 @@ main{max-width:1160px;margin:30px auto;padding:0 20px 50px}.intro{margin-bottom:
 </div>
 <div class="field" style="margin-top:12px"><label>Color del centro</label><div class="colorrow"><input id="centerColor" type="color" value="#172033"><span id="centerColorLabel">#172033</span></div></div>
 </div>
-<div class="section"><h3>3. Colores y tamaño</h3><div class="two">
+<div class="section"><h3>4. Colores y tamaño</h3><div class="two">
 <div class="field"><label>Color del QR</label><div class="colorrow"><input id="dark" type="color" value="#172033"><span id="darkLabel">#172033</span></div></div>
 <div class="field"><label>Color de fondo</label><div class="colorrow"><input id="light" type="color" value="#ffffff"><span id="lightLabel">#FFFFFF</span></div></div>
 <div class="field"><label for="size">Tamaño de salida</label><select id="size"><option>256</option><option selected>384</option><option>512</option><option>768</option><option>1024</option></select></div>
 <div class="field"><label for="level">Corrección de errores</label><select id="level"><option value="L">Baja</option><option value="M">Media</option><option value="Q">Alta</option><option value="H" selected>Máxima (recomendado con logo)</option></select></div>
 </div><label class="check"><input type="checkbox" id="margin" checked> Incluir margen</label></div>
-<div class="section"><h3>4. Logotipo e inscripción</h3>
+<div class="section"><h3>5. Logotipo e inscripción</h3>
 <div class="field"><label for="logo">Agregar imagen o logotipo al centro</label><input id="logo" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">PNG con fondo transparente recomendado. El logo se coloca en el centro del QR.</div></div>
 <label class="check"><input type="checkbox" id="removeLogo" checked> Mostrar imagen en un recuadro blanco para mejorar la lectura</label>
 <div class="field"><label for="caption">Texto debajo del QR (opcional)</label><input id="caption" maxlength="80" placeholder="Ej. Síguenos en nuestras redes"></div>
@@ -84,6 +119,28 @@ function chooseStyle(group,value){const parent=$(group);parent.querySelectorAll(
 $('bodyStyles').querySelectorAll('button').forEach(b=>b.onclick=()=>chooseStyle('bodyStyles',b.dataset.style));
 $('eyeStyles').querySelectorAll('button').forEach(b=>b.onclick=()=>chooseStyle('eyeStyles',b.dataset.style));
 $('centerStyles').querySelectorAll('button').forEach(b=>b.onclick=()=>{chooseStyle('centerStyles',b.dataset.style);centerStyle=b.dataset.style});
+
+const qrTemplates={
+ corporate:{dark:'#17345c',light:'#ffffff',border:'#244a78',center:'#3d70a8',caption:'#17345c',body:'square',eye:'square',centerStyle:'square',captionText:'Escanea aquí'},
+ dark:{dark:'#ffffff',light:'#171923',border:'#ffffff',center:'#d8deea',caption:'#ffffff',body:'rounded',eye:'extra-rounded',centerStyle:'dot',captionText:'Descubre más'},
+ green:{dark:'#356b35',light:'#f7fbf2',border:'#356b35',center:'#8acb45',caption:'#356b35',body:'classy-rounded',eye:'extra-rounded',centerStyle:'dot',captionText:'Conoce más'},
+ sport:{dark:'#214b9b',light:'#ffffff',border:'#214b9b',center:'#e0b91e',caption:'#214b9b',body:'rounded',eye:'square',centerStyle:'square',captionText:'Escanea y participa'},
+ violet:{dark:'#5635a5',light:'#ffffff',border:'#5635a5',center:'#a68be8',caption:'#5635a5',body:'dots',eye:'extra-rounded',centerStyle:'dot',captionText:'Conecta con nosotros'},
+ minimal:{dark:'#111827',light:'#ffffff',border:'#111827',center:'#596273',caption:'#111827',body:'square',eye:'square',centerStyle:'square',captionText:''}
+};
+function applyTemplate(name){
+ const t=qrTemplates[name];if(!t)return;
+ $('dark').value=t.dark;$('light').value=t.light;$('borderColor').value=t.border;$('centerColor').value=t.center;$('captionColor').value=t.caption;
+ $('darkLabel').textContent=t.dark.toUpperCase();$('lightLabel').textContent=t.light.toUpperCase();$('borderColorLabel').textContent=t.border.toUpperCase();$('centerColorLabel').textContent=t.center.toUpperCase();$('captionColorLabel').textContent=t.caption.toUpperCase();
+ bodyStyle=t.body;eyeStyle=t.eye;centerStyle=t.centerStyle;
+ chooseStyle('bodyStyles',bodyStyle);chooseStyle('eyeStyles',eyeStyle);chooseStyle('centerStyles',centerStyle);
+ $('caption').value=t.captionText;
+ document.querySelectorAll('.template-card').forEach(b=>b.classList.toggle('active',b.dataset.template===name));
+ $('templateStatus').textContent='Plantilla aplicada. Puedes personalizar los colores, formas y texto a continuación.';
+ makeQR();
+}
+document.querySelectorAll('.template-card').forEach(b=>b.addEventListener('click',()=>applyTemplate(b.dataset.template)));
+
 function escWifi(v){return v.replace(/[\\;,"]/g,'\\$&')}
 function getPayload(){
  if(type==='url'){let v=$('url').value.trim();if(!v)throw Error('Escribe una dirección web.');return /^https?:\/\//i.test(v)?v:'https://'+v}
