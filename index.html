@@ -59,7 +59,7 @@ main{max-width:1160px;margin:30px auto;padding:0 20px 50px}.intro{margin-bottom:
 <aside class="panel preview"><h3>Vista previa</h3><div class="qr-stage"><div class="qr-paper" id="qrPaper"><div class="empty">Tu código QR aparecerá aquí.</div></div></div><div class="meta"><span id="formatInfo">PNG · — px</span><span id="contentInfo">Sin contenido</span></div><div class="actions"><button class="btn primary" id="download" disabled>↓ Descargar PNG</button><button class="btn secondary" id="downloadSvg" disabled>Descargar SVG</button></div><div class="status">Escanea el QR con tu teléfono antes de imprimirlo. Los logotipos grandes pueden dificultar la lectura.</div></aside></div>
 <div class="footer">QR Studio Pro · Tus datos se procesan en el navegador. La librería se carga desde Internet.</div>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qr-code-styling/1.6.0/qr-code-styling.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
 <script>
 const $=id=>document.getElementById(id);let type='url',qr=null,logoData=null,bodyStyle='square',eyeStyle='square';
 const fieldIds={url:'urlFields',text:'textFields',whatsapp:'whatsappFields',email:'emailFields',phone:'phoneFields',wifi:'wifiFields'};
