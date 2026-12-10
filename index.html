@@ -29,7 +29,7 @@ main{max-width:1160px;margin:30px auto;padding:0 20px 50px}.intro{margin-bottom:
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="mark">▦</div><div><h1>QR Studio Pro 3.4.1</h1><p>Generador profesional de códigos QR</p></div></div><div class="top">Personalizable · WhatsApp · PNG · SVG</div></header>
+<header><div class="brand"><div class="mark">▦</div><div><h1>QR Studio Pro 3.4.1 · Ajuste de estilos</h1><p>Generador profesional de códigos QR</p></div></div><div class="top">Personalizable · WhatsApp · PNG · SVG</div></header>
 <main>
 <section class="intro"><h2>Crea un código QR a tu medida</h2><p>Genera QR para enlaces, WhatsApp, redes, Wi-Fi y más. Personaliza formas, colores, logotipo e incorpora un texto.</p></section>
 <div class="layout"><section class="panel">
@@ -98,7 +98,7 @@ main{max-width:1160px;margin:30px auto;padding:0 20px 50px}.intro{margin-bottom:
 <button type="button" class="style-option" data-style="soft"><div class="sample">◩</div>Suave</button>
 <button type="button" class="style-option" data-style="bold"><div class="sample">▣</div>Grueso</button>
 <button type="button" class="style-option" data-style="minimal"><div class="sample">□</div>Minimalista</button>
-<button type="button" class="style-option" data-style="d-shape"><div class="sample">◖</div>Media luna</button>
+
 <button type="button" class="style-option" data-style="inner-round"><div class="sample">◩</div>Marco interno</button>
 <button type="button" class="style-option" data-style="circle-frame"><div class="sample">◉</div>Marco circular</button>
 </div>
@@ -245,9 +245,6 @@ function customOverlaySvg(data,size,margin){
   if(eye==='dot'||eye==='circle-frame'){
    out+=`<circle cx="${cx}" cy="${cy}" r="${outer}" fill="${ec}"/>`;
    out+=`<circle cx="${cx}" cy="${cy}" r="${inner}" fill="${bg}"/>`;
-  }else if(eye==='d-shape'){
-   out+=`<path d="M ${cx} ${cy-outer} A ${outer} ${outer} 0 0 1 ${cx} ${cy+outer} L ${cx} ${cy-outer} Z" fill="${ec}"/>`;
-   out+=`<rect x="${cx-inner}" y="${cy-inner}" width="${2*inner}" height="${2*inner}" fill="${bg}"/>`;
   }else{
    const radius=eye==='square'?0:eye==='bold'?unit*.35:eye==='minimal'?unit*.12:eye==='inner-round'?unit*.45:eye==='soft'?unit*.95:unit*.8;
    const inset=eye==='minimal'?unit*.8:0;
@@ -270,14 +267,14 @@ function customOverlaySvg(data,size,margin){
 function overlayElement(data,size,margin){
  const markup=customOverlaySvg(data,size,margin);if(!markup)return null;
  const wrap=document.createElement('div');wrap.className='qr-custom-overlay';wrap.innerHTML=markup;
- Object.assign(wrap.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'});const svg=wrap.querySelector('svg');if(svg){svg.style.width='100%';svg.style.height='100%'}
+ Object.assign(wrap.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:'5'});const svg=wrap.querySelector('svg');if(svg){svg.style.width='100%';svg.style.height='100%'}
  return wrap;
 }
 function makeQR(){
  try{
  if(typeof QRCodeStyling==='undefined')throw Error('No se pudo cargar QR Code Styling desde jsDelivr. Comprueba tu conexión, que el CDN no esté bloqueado y recarga la página.');
  const data=getPayload(),size=+$('size').value,dark=$('dark').value,light=$('light').value,caption=$('caption').value.trim(),borderColor=$('borderColor').value,centerColor=$('centerColor').value;
- qr=new QRCodeStyling({width:size,height:size,type:'canvas',data,margin:$('margin').checked?12:0,qrOptions:{errorCorrectionLevel:logoData?'H':$('level').value},backgroundOptions:{color:light},dotsOptions:{color:dark,type:(['square','dots','rounded','extra-rounded','classy','classy-rounded'].includes(bodyStyle)?bodyStyle:'dots')},cornersSquareOptions:{color:borderColor,type:nativeEyeStyle(eyeStyle)},cornersDotOptions:{color:centerColor,type:nativeCenterStyle(centerStyle)},image:logoData||undefined,imageOptions:{hideBackgroundDots:true,imageSize:.23,margin:5,saveAsBlob:true,crossOrigin:'anonymous'}});
+ qr=new QRCodeStyling({width:size,height:size,type:'canvas',data,margin:$('margin').checked?12:0,qrOptions:{errorCorrectionLevel:logoData?'H':$('level').value},backgroundOptions:{color:light},dotsOptions:{color:dark,type:(['square','dots','rounded','extra-rounded','classy','classy-rounded'].includes(bodyStyle)?bodyStyle:'dots')},cornersSquareOptions:{color:light,type:'square'},cornersDotOptions:{color:light,type:'square'},image:logoData||undefined,imageOptions:{hideBackgroundDots:true,imageSize:.23,margin:5,saveAsBlob:true,crossOrigin:'anonymous'}});
  const paper=$('qrPaper');paper.innerHTML='';paper.style.width='100%';paper.style.maxWidth='100%';paper.style.setProperty('--qr-size',size+'px');const qrMount=document.createElement('div');qrMount.style.position='relative';qrMount.style.width='100%';qrMount.style.maxWidth=size+'px';qrMount.style.aspectRatio='1 / 1';qrMount.style.position='relative';paper.appendChild(qrMount);qr.append(qrMount);
  setTimeout(()=>{const ov=overlayElement(data,size,$('margin').checked?12:0);if(ov)qrMount.appendChild(ov);},80);
  if(caption){const t=document.createElement('div');t.className='qr-caption';t.style.color=$('captionColor').value;t.textContent=caption;paper.appendChild(t)}
